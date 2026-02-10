@@ -1,5 +1,6 @@
 from pathlib import Path
 from datetime import datetime
+from pipeline import MasterPipeline, write_excel
 
 import numpy as np
 import pandas as pd
@@ -7,8 +8,6 @@ import streamlit as st
 import matplotlib.pyplot as plt
 import matplotlib.patheffects as path_effects
 from PIL import Image
-
-from pipeline import build_master, write_excel
 
 from datetime import date
 
@@ -116,7 +115,8 @@ mtime = file_mtime(xlsx_path)
 if not xlsx_path.exists():
     try:
         with st.spinner("Fetching Premier League data"):
-            frames = build_master(season=int(SEASON))
+            pipeline = MasterPipeline()
+            frames = pipeline.build_master(season=int(SEASON))
             write_excel(frames, xlsx_path)
     except Exception as e:
         st.error(str(e))
